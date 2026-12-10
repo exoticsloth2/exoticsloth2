@@ -3,99 +3,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Living Metal — World Wiki</title>
+  <title>Eternal Reach — Codex</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    body { font-family: 'Inter', system-ui, sans-serif; background: #0a0a0a; color: #e5e5e5; }
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500&display=swap');
+    body { font-family: 'Inter', sans-serif; background: #07080a; color: #e8e6e3; }
+    h1, h2, h3, .font-display { font-family: 'Cinzel', serif; }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
-    .tab-btn.active { border-bottom-color: #f97316; color: #fff; }
-    .card { background: #111; border: 1px solid #222; }
-    .card:hover { border-color: #f97316; }
+    .nav-btn.active { color: #f4d03f; border-bottom: 2px solid #f4d03f; }
+    .zone-hotspot { position: absolute; border: 2px solid transparent; transition: all 0.2s; cursor: pointer; }
+    .zone-hotspot:hover { border-color: #f4d03f; background: rgba(244, 208, 63, 0.15); box-shadow: 0 0 20px rgba(244, 208, 63, 0.4); }
+    .skill-node { width: 48px; height: 48px; border-radius: 50%; border: 2px solid #444; background: #111; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+    .skill-node:hover, .skill-node.unlocked { border-color: #f4d03f; background: #1a1508; box-shadow: 0 0 12px #f4d03f; }
+    .card { background: #111318; border: 1px solid #222; }
   </style>
 </head>
-<body class="min-h-screen">
-  <header class="border-b border-neutral-800 bg-black sticky top-0 z-10">
-    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
-      <div>
-        <h1 class="text-xl font-bold tracking-tight">Living Metal Expansion</h1>
-        <p class="text-xs text-neutral-500">Fantasy MMORPG Wiki</p>
-      </div>
+<body>
+  <header class="border-b border-neutral-800 bg-black/80 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-2xl font-display tracking-wide">The Eternal Reach</h1>
+      <nav class="flex gap-8 text-sm">
+        <button onclick="showTab('map')" class="nav-btn active">Map</button>
+        <button onclick="showTab('classes')" class="nav-btn">Classes</button>
+        <button onclick="showTab('skills')" class="nav-btn">Skill Trees</button>
+        <button onclick="showTab('bosses')" class="nav-btn">Bosses</button>
+        <button onclick="showTab('items')" class="nav-btn">Items</button>
+        <button onclick="showTab('zones')" class="nav-btn">Zones</button>
+      </nav>
     </div>
   </header>
 
-  <nav class="border-b border-neutral-800 bg-black">
-    <div class="max-w-6xl mx-auto px-5 flex gap-6 overflow-x-auto text-sm">
-      <button onclick="switchTab('overview')" class="tab-btn active py-3 border-b-2 border-transparent">Overview</button>
-      <button onclick="switchTab('story')" class="tab-btn py-3 border-b-2 border-transparent">Story</button>
-      <button onclick="switchTab('zones')" class="tab-btn py-3 border-b-2 border-transparent">Zones</button>
-      <button onclick="switchTab('enemies')" class="tab-btn py-3 border-b-2 border-transparent">Enemies & Bosses</button>
-      <button onclick="switchTab('visual')" class="tab-btn py-3 border-b-2 border-transparent">Visual Direction</button>
-      <button onclick="switchTab('features')" class="tab-btn py-3 border-b-2 border-transparent">Features</button>
-    </div>
-  </nav>
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <!-- MAP TAB -->
+    <section id="map" class="tab-content active">
+      <h2 class="text-3xl font-display mb-4">World Map</h2>
+      <p class="text-neutral-400 mb-6">Hover a region to highlight it. Click to open its codex page.</p>
+      <div class="relative inline-block w-full max-w-5xl">
+        <img src="https://via.placeholder.com/1200x700/0a0a0a/333?text=World+Map+Placeholder+%28replace+with+your+map%29" alt="World Map" class="w-full rounded border border-neutral-800">
+        <!-- Example hotspots - adjust positions to match your actual map -->
+        <div class="zone-hotspot" style="top:15%; left:20%; width:18%; height:20%;" onclick="openZone('frostspire')" title="Frostspire"></div>
+        <div class="zone-hotspot" style="top:35%; left:35%; width:22%; height:25%;" onclick="openZone('verdant')" title="Verdant Expanse"></div>
+        <div class="zone-hotspot" style="top:25%; left:65%; width:20%; height:22%;" onclick="openZone('livingmetal')" title="Living Metal Continent"></div>
+        <div class="zone-hotspot" style="top:60%; left:15%; width:16%; height:18%;" onclick="openZone('ashen')" title="Ashen Wastes"></div>
+      </div>
+      <p class="text-xs text-neutral-500 mt-3">Hotspots are positioned for a placeholder. Replace the image and tweak the percentage positions to match your map.</p>
+    </section>
 
-  <main class="max-w-6xl mx-auto px-5 py-10">
-    <section id="overview" class="tab-content active space-y-6">
-      <h2 class="text-3xl font-bold">Overview</h2>
-      <p class="text-neutral-300 max-w-3xl">A contained expansion introducing a self-replicating living metal cultivated by a rogue human faction. They blockade a continent and build techno-cities while the main world remains fantasy. The threat lingers after the expansion.</p>
-      <div class="grid md:grid-cols-3 gap-4">
-        <div class="card p-5 rounded-lg"><h3 class="font-semibold text-orange-400">Core Conflict</h3><p class="text-sm text-neutral-400 mt-1">Distrust of magic users → technological response via living metal.</p></div>
-        <div class="card p-5 rounded-lg"><h3 class="font-semibold text-orange-400">Geography</h3><p class="text-sm text-neutral-400 mt-1">Blockaded second continent with crystal processing and modular cities.</p></div>
-        <div class="card p-5 rounded-lg"><h3 class="font-semibold text-orange-400">Tone</h3><p class="text-sm text-neutral-400 mt-1">Titanium blacks/greys, silvers, gold, orange/yellow accents. Modular and implementable.</p></div>
+    <!-- CLASSES -->
+    <section id="classes" class="tab-content">
+      <h2 class="text-3xl font-display mb-6">Classes</h2>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="card p-6 rounded-lg"><h3 class="font-display text-xl text-yellow-400">Warden</h3><p class="text-sm text-neutral-400 mt-2">Frontline protector. High defence, taunts, and zone control.</p></div>
+        <div class="card p-6 rounded-lg"><h3 class="font-display text-xl text-yellow-400">Arcanist</h3><p class="text-sm text-neutral-400 mt-2">Elemental and void magic. High burst, mobility tools.</p></div>
+        <div class="card p-6 rounded-lg"><h3 class="font-display text-xl text-yellow-400">Ranger</h3><p class="text-sm text-neutral-400 mt-2">Ranged precision and traps. Strong single-target and kiting.</p></div>
       </div>
     </section>
 
-    <section id="story" class="tab-content space-y-4">
-      <h2 class="text-3xl font-bold">Story</h2>
-      <p>A small amount of native living metal is awakened. A rogue faction cultivates it as a path to power and independence from magical authority (the Returned). They process geology to expose power crystals and maintain a blockade.</p>
-      <p>Foreshadowed in the opening town through distrust of magic users. After the expansion the metal remains a background threat via outbreaks and sympathisers.</p>
+    <!-- SKILL TREES -->
+    <section id="skills" class="tab-content">
+      <h2 class="text-3xl font-display mb-6">Skill Trees</h2>
+      <p class="text-neutral-400 mb-6">Example interactive tree (click nodes). Full trees will be class-specific.</p>
+      <div class="flex flex-wrap gap-6 items-center justify-center p-8 bg-neutral-900/50 rounded-lg">
+        <div class="skill-node" onclick="this.classList.toggle('unlocked')">1</div>
+        <div class="skill-node" onclick="this.classList.toggle('unlocked')">2</div>
+        <div class="skill-node" onclick="this.classList.toggle('unlocked')">3</div>
+        <div class="skill-node" onclick="this.classList.toggle('unlocked')">4</div>
+        <div class="skill-node" onclick="this.classList.toggle('unlocked')">5</div>
+      </div>
     </section>
 
-    <section id="zones" class="tab-content space-y-4">
-      <h2 class="text-3xl font-bold">Zones</h2>
-      <ul class="space-y-2 text-neutral-300">
-        <li>• Opening town foreshadowing</li>
-        <li>• Blockade / strait or pass</li>
-        <li>• Main techno-city</li>
-        <li>• River and waterfall processing sites</li>
-        <li>• Crystal extraction fields</li>
-        <li>• Dealer / unstable sample side area</li>
-        <li>• Outer converted terrain</li>
-      </ul>
+    <!-- BOSSES -->
+    <section id="bosses" class="tab-content">
+      <h2 class="text-3xl font-display mb-6">Bosses</h2>
+      <div class="space-y-4">
+        <div class="card p-5 rounded"><h3 class="font-display text-lg">The Converted Commander</h3><p class="text-sm text-neutral-400">Living Metal continent. Partial conversion, self-repairing armour.</p></div>
+        <div class="card p-5 rounded"><h3 class="font-display text-lg">Crystal Heart Guardian</h3><p class="text-sm text-neutral-400">Defends a major power crystal extraction site.</p></div>
+      </div>
     </section>
 
-    <section id="enemies" class="tab-content space-y-4">
-      <h2 class="text-3xl font-bold">Enemies & Bosses</h2>
-      <p>Partially converted soldiers, grown-metal guardians, altered wildlife (red/pink burn accents), dealer thugs.</p>
-      <p class="mt-2"><strong>Boss ideas:</strong> Converted faction commander, crystal-site guardian, unstable outbreak entity.</p>
+    <!-- ITEMS -->
+    <section id="items" class="tab-content">
+      <h2 class="text-3xl font-display mb-6">Items</h2>
+      <p class="text-neutral-400">Weapons, armour, and living-metal relics will be listed here with acquisition notes.</p>
     </section>
 
-    <section id="visual" class="tab-content space-y-4">
-      <h2 class="text-3xl font-bold">Visual Direction</h2>
-      <p>Titanium blacks and greys, muted silvers, restrained gold. Orange/yellow for windows and holograms. Modular repeating forms suitable for custom blocks and alternating textures. Not intricate plague filigree.</p>
-    </section>
-
-    <section id="features" class="tab-content space-y-4">
-      <h2 class="text-3xl font-bold">Suggested Features</h2>
-      <ul class="space-y-2 text-neutral-300">
-        <li>• Custom living-metal block set + alternating textures</li>
-        <li>• Blockade region mechanics with limited bypass routes</li>
-        <li>• Contestable crystal power nodes</li>
-        <li>• Faction reputation</li>
-        <li>• Post-expansion outbreak events</li>
-        <li>• Light MMOCore integration for related skills/resistances</li>
-      </ul>
+    <!-- ZONES (dedicated pages via simple view) -->
+    <section id="zones" class="tab-content">
+      <h2 class="text-3xl font-display mb-6">Zones</h2>
+      <div id="zone-detail" class="text-neutral-300">
+        <p>Select a zone from the map or choose below:</p>
+        <div class="mt-4 space-y-2">
+          <button onclick="showZoneDetail('frostspire')" class="block text-left hover:text-yellow-400">Frostspire — Dwarven Hold</button>
+          <button onclick="showZoneDetail('verdant')" class="block text-left hover:text-yellow-400">Verdant Expanse</button>
+          <button onclick="showZoneDetail('livingmetal')" class="block text-left hover:text-yellow-400">Living Metal Continent</button>
+        </div>
+      </div>
     </section>
   </main>
 
   <script>
-    function switchTab(id) {
+    function showTab(id) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       event.currentTarget.classList.add('active');
+    }
+    function openZone(zone) {
+      showTab('zones');
+      showZoneDetail(zone);
+    }
+    function showZoneDetail(zone) {
+      const details = {
+        frostspire: "<h3 class='text-2xl font-display text-yellow-400'>Frostspire</h3><p class='mt-2'>Northern dwarven stronghold inlaid into the mountain face. Quartz and gemstone architecture. Controls the high passes.</p>",
+        verdant: "<h3 class='text-2xl font-display text-yellow-400'>Verdant Expanse</h3><p class='mt-2'>Lush river valleys, meadows, and waterfalls. Home to several settled peoples. Key early-to-mid questing region.</p>",
+        livingmetal: "<h3 class='text-2xl font-display text-yellow-400'>Living Metal Continent</h3><p class='mt-2'>Blockaded land under the rogue faction. Modular titanium cities, crystal processing via geological alteration, hydro sites along rivers and falls.</p>",
+        ashen: "<h3 class='text-2xl font-display text-yellow-400'>Ashen Wastes</h3><p class='mt-2'>Volcanic and ash-covered region. Hostile terrain, limited settlements.</p>"
+      };
+      document.getElementById('zone-detail').innerHTML = details[zone] || "<p>Zone details coming soon.</p>";
     }
   </script>
 </body>
